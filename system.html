@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1400, initial-scale=1.0">
+    <title>Hyper-God Tier System Architecture</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Rajdhani:wght@600;700;800&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-void: #010409;
+            --glass-surface: rgba(20, 30, 50, 0.65);
+            --glass-border: rgba(255, 255, 255, 0.15);
+            
+            /* Ultra Neon Palette */
+            --neon-blue: #00a8ff;
+            --neon-green: #00ff84;
+            --neon-purple: #d600ff;
+            --neon-orange: #ff6b00;
+            --neon-red: #ff003c;
+        }
+
+        body {
+            background-color: var(--bg-void);
+            color: #e2e8f0;
+            font-family: 'Prompt', sans-serif;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            perspective: 1000px;
+        }
+
+        /* ================= HYPER BACKGROUND ================= */
+        .cyber-void-bg {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            background: radial-gradient(ellipse at bottom, #0d1d31 0%, #0c0d13 100%);
+            overflow: hidden;
+        }
+        /* Moving Circuit Lines */
+        .cyber-void-bg::before {
+            content: '';
+            position: absolute;
+            inset: -50%;
+            background-image: 
+                linear-gradient(rgba(0, 168, 255, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 168, 255, 0.1) 1px, transparent 1px);
+            background-size: 60px 60px;
+            transform: perspective(500px) rotateX(60deg);
+            animation: planeMove 20s linear infinite;
+            opacity: 0.3;
+        }
+        @keyframes planeMove { from { background-position: 0 0; } to { background-position: 0 120px; } }
+        
+        /* Floating Particles */
+        .particles {
+            position: absolute; inset: 0;
+            background-image: radial-gradient(circle, #ffffff 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: particleDrift 100s linear infinite;
+            opacity: 0.2;
+        }
+        @keyframes particleDrift { from { transform: translateY(0); } to { transform: translateY(-500px); } }
+
+        /* ================= ULTRA GLASS CARD ================= */
+        .tech-card {
+            background: var(--glass-surface);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            /* Specular Highlight border */
+            border-top-color: rgba(255, 255, 255, 0.4);
+            border-left-color: rgba(255, 255, 255, 0.4);
+            box-shadow: 
+                0 10px 40px -10px rgba(0,0,0,0.8),
+                inset 0 0 20px rgba(255,255,255,0.05);
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        .tech-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 
+                0 20px 60px -10px rgba(0,0,0,1),
+                inset 0 0 30px rgba(255,255,255,0.1);
+            z-index: 100;
+        }
+
+        /* Header Glow */
+        h1.main-title {
+            font-family: 'Orbitron', sans-serif;
+            text-shadow: 0 0 20px rgba(100, 180, 255, 0.8), 0 0 50px rgba(100, 180, 255, 0.4);
+        }
+
+        /* Step Number Watermark */
+        .step-idx {
+            font-family: 'Rajdhani', sans-serif;
+            position: absolute;
+            top: -35px; right: -10px;
+            font-size: 6rem; font-weight: 800;
+            opacity: 0.07; z-index: -1; pointer-events: none;
+            -webkit-text-stroke: 2px currentColor;
+            color: transparent;
+        }
+
+        /* Image Slot with Inner Glow */
+        .img-slot {
+            width: 48px; height: 48px;
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            background: rgba(0,0,0,0.4);
+            box-shadow: inset 0 0 15px rgba(0,0,0,0.5);
+            transition: 0.3s;
+            position: relative; overflow: hidden;
+        }
+        .img-slot::after {
+            content: ''; position: absolute; inset: 0;
+            box-shadow: inset 0 0 10px currentColor; opacity: 0.2;
+        }
+        .img-slot:hover { border-color: rgba(255,255,255,0.8); box-shadow: 0 0 20px currentColor; }
+        .img-slot img { width: 80%; height: 80%; object-fit: contain; filter: drop-shadow(0 0 5px rgba(255,255,255,0.3)); }
+
+        /* ================= DATA FLOW ANIMATIONS ================= */
+        /* The glowing path lines */
+        .connector-path {
+            fill: none; stroke-width: 3; stroke-opacity: 0.3;
+            filter: drop-shadow(0 0 5px currentColor);
+        }
+        /* The energy packets traveling */
+        .data-packet {
+            fill: white; filter: drop-shadow(0 0 10px currentColor);
+        }
+
+        /* ================= REACTOR CORE (HUB) ================= */
+        .reactor-core {
+            position: relative;
+            width: 180px; height: 180px;
+            display: flex; justify-content: center; align-items: center;
+        }
+        .reactor-ring {
+            position: absolute; inset: -20px;
+            border: 4px solid var(--neon-red);
+            border-radius: 50%;
+            border-left-color: transparent; border-right-color: transparent;
+            animation: spinCore 4s linear infinite;
+            filter: drop-shadow(0 0 20px var(--neon-red));
+        }
+        .reactor-ring:nth-child(2) { inset: -10px; border-color: var(--neon-orange); animation-duration: 6s; animation-direction: reverse; }
+        @keyframes spinCore { 100% { transform: rotate(360deg); } }
+
+        /* Theme Borders & Glows */
+        .theme-blue { border-top: 4px solid var(--neon-blue); color: var(--neon-blue); box-shadow: 0 -10px 30px -10px rgba(0, 168, 255, 0.3); }
+        .theme-green { border-top: 4px solid var(--neon-green); color: var(--neon-green); box-shadow: 0 -10px 30px -10px rgba(0, 255, 132, 0.3); }
+        .theme-purple { border-top: 4px solid var(--neon-purple); color: var(--neon-purple); box-shadow: 0 -10px 30px -10px rgba(214, 0, 255, 0.3); }
+        .theme-orange { border-top: 4px solid var(--neon-orange); color: var(--neon-orange); box-shadow: 0 -10px 30px -10px rgba(255, 107, 0, 0.3); }
+        .theme-red { border-top: 4px solid var(--neon-red); color: var(--neon-red); box-shadow: 0 -10px 30px -10px rgba(255, 0, 60, 0.3); }
+        
+        /* Chart Styles */
+        .radar-shape { fill: rgba(239, 68, 68, 0.3); stroke: var(--neon-red); stroke-width: 2; filter: drop-shadow(0 0 5px var(--neon-red)); }
+        .radar-bg { fill: none; stroke: rgba(255,255,255,0.1); }
+        .heatmap-grid { display: grid; grid-template-columns: repeat(10, 1fr); gap: 3px; }
+        .heat-cell { width: 100%; padding-top: 100%; border-radius: 4px; box-shadow: inset 0 0 5px rgba(0,0,0,0.5); }
+        .h-1 { background: #064e3b; box-shadow: 0 0 5px #064e3b; } .h-2 { background: #10b981; box-shadow: 0 0 8px #10b981; } .h-3 { background: #34d399; box-shadow: 0 0 12px #34d399; }
+        .burn-line { fill: none; stroke: var(--neon-orange); stroke-width: 3; filter: drop-shadow(0 0 5px var(--neon-orange)); }
+        .burn-fill { fill: url(#burnGradient); opacity: 0.4; }
+    </style>
+</head>
+<body>
+
+    <div class="cyber-void-bg"><div class="particles"></div></div>
+
+    <div class="relative w-[1400px] h-[900px]">
+
+        <div class="absolute top-2 left-0 w-full text-center z-20">
+            <h1 class="main-title text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-purple-400 to-red-400 uppercase tracking-widest">
+                ผังการดำเนินงานโครงการพัฒนาระบบ 
+            </h1>
+            <p class="text-blue-300/70 text-sm mt-2 tracking-[0.2em] font-bold">Gamified Employee Productivity Platform</p>
+        </div>
+
+        <svg class="absolute inset-0 w-full h-full pointer-events-none z-0" style="filter: blur(0.5px);">
+            <defs>
+                <linearGradient id="burnGradient" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#f97316"/><stop offset="100%" stop-color="transparent"/></linearGradient>
+            </defs>
+            
+            <path id="p_auth" d="M 450 250 Q 700 250 700 400" stroke="#3b82f6" class="connector-path" />
+            <path id="p_quest" d="M 950 250 Q 700 250 700 400" stroke="#22c55e" class="connector-path" />
+            <path id="p_game" d="M 620 500 Q 450 500 450 620" stroke="#a855f7" class="connector-path" />
+            <path id="p_redem" d="M 780 500 Q 950 500 950 620" stroke="#f97316" class="connector-path" />
+            <path id="p_anal" d="M 700 560 L 700 700" stroke="#ef4444" class="connector-path" />
+
+            <circle r="5" class="data-packet" fill="#3b82f6"><animateMotion dur="3s" repeatCount="indefinite" path="M 450 250 Q 700 250 700 400" /></circle>
+            <circle r="5" class="data-packet" fill="#22c55e"><animateMotion dur="4s" begin="1s" repeatCount="indefinite" path="M 950 250 Q 700 250 700 400" /></circle>
+            <circle r="5" class="data-packet" fill="#a855f7"><animateMotion dur="3s" begin="0.5s" repeatCount="indefinite" path="M 620 500 Q 450 500 450 620" /></circle>
+            <circle r="5" class="data-packet" fill="#f97316"><animateMotion dur="5s" repeatCount="indefinite" path="M 780 500 Q 950 500 950 620" /></circle>
+        </svg>
+
+
+        <div class="absolute top-[400px] left-[620px] z-30">
+            <div class="reactor-core">
+                <div class="reactor-ring"></div>
+                <div class="reactor-ring"></div>
+                <div class="absolute inset-0 bg-red-600/30 blur-[40px] rounded-full animate-pulse"></div>
+                
+                <div class="tech-card theme-red w-[160px] h-[160px] rounded-full flex flex-col items-center justify-center p-4 relative z-10 bg-black/50 !border-red-500/50">
+                    <div class="img-slot w-24 h-24 mb-1 !rounded-full border-red-500/50">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/a/a8/NestJS.svg" alt="NestJS" style="filter: drop-shadow(0 0 10px red);">
+                    </div>
+                    <div class="font-black text-red-400 text-lg leading-none">ส่วนกลาง</div>
+                    <div class="text-[9px] text-red-300/70 tracking-widest">API GATEWAY</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="absolute top-[120px] left-[100px] w-[350px] tech-card theme-blue rounded-2xl p-6">
+            <div class="step-idx text-blue-500">01</div>
+            <div class="flex items-center gap-3 mb-4 border-b border-blue-500/30 pb-3">
+                <span class="text-3xl" style="filter: drop-shadow(0 0 10px var(--neon-blue));">🔐</span>
+                <div>
+                    <h3 class="text-blue-400 font-bold text-xl leading-none tracking-wide">ยืนยันตัวตน</h3>
+                    <div class="text-[11px] text-blue-300/60 font-bold">AUTH & SECURITY PROTOCOL</div>
+                </div>
+            </div>
+
+            <div class="space-y-4">
+                <div class="flex items-center gap-3 bg-blue-950/40 p-3 rounded-xl border border-blue-400/20 shadow-[inset_0_0_20px_rgba(0,168,255,0.1)]">
+                    <div class="img-slot text-blue-400"><img src="https://assets.vercel.com/image/upload/v1662130559/nextjs/Icon_light_background.png" alt="Client"></div>
+                    <div class="text-xs">
+                        <div class="font-bold text-blue-100">USER INPUT</div>
+                        <div class="text-blue-300/70 text-[10px] font-semibold">ข้อมูลประจำตัวสำหรับการเข้าสู่ระบบ</div>
+                    </div>
+                </div>
+
+                <div class="text-xs text-gray-300 pl-4 border-l-[3px] border-blue-500/50 space-y-2 font-medium relative">
+                    <span class="absolute top-0 left-[-5px] w-2 h-2 bg-blue-500 rounded-full shadow-[0_0_10px_var(--neon-blue)]"></span>
+                    <p>• <span class="text-yellow-300 font-bold">Zod Engine:</span> ตรวจสอบความถูกต้อง</p>
+                    <p>• <span class="text-yellow-300 font-bold">Argon2:</span> เข้ารหัสขั้นสูง</p>
+                    <p>• <span class="text-blue-300 font-bold">JWT Guard:</span> สร้าง Token ปลอดภัย</p>
+                </div>
+
+                <div class="flex justify-end gap-3 pt-2">
+                    <div class="text-center">
+                        <div class="img-slot mb-1 text-red-500"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/redis/redis-original.svg" alt="Redis"></div>
+                        <span class="text-[9px] text-red-300/70 font-bold">SESSION</span>
+                    </div>
+                    <div class="text-center">
+                        <div class="img-slot mb-1 text-blue-500"><img src="https://upload.wikimedia.org/wikipedia/commons/2/29/Postgresql_elephant.svg" alt="DB"></div>
+                        <span class="text-[9px] text-blue-300/70 font-bold">USER DB</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="absolute top-[120px] right-[100px] w-[420px] tech-card theme-green rounded-2xl p-6">
+            <div class="step-idx text-green-500">02</div>
+            <div class="flex items-center gap-3 mb-4 border-b border-green-500/30 pb-3">
+                <span class="text-3xl" style="filter: drop-shadow(0 0 10px var(--neon-green));">📋</span>
+                <div>
+                    <h3 class="text-green-400 font-bold text-xl leading-none tracking-wide">จัดการภารกิจ</h3>
+                    <div class="text-[11px] text-green-300/60 font-bold">QUEST WORKFLOW SYSTEM</div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
+                <div class="space-y-3 font-medium">
+                    <div class="flex items-center gap-3 bg-green-950/40 p-2 rounded-lg border border-green-400/20">
+                        <span class="w-3 h-3 rounded-full bg-green-500 shadow-[0_0_10px_lime]"></span>
+                        <span class="text-[11px]">1. HR สร้างงาน</span>
+                    </div>
+                    <div class="flex items-center gap-3 bg-blue-950/40 p-2 rounded-lg border border-blue-400/20">
+                        <span class="w-3 h-3 rounded-full bg-blue-500 shadow-[0_0_10px_cyan]"></span>
+                        <span class="text-[11px]">2. ส่งงาน (Upload)</span>
+                    </div>
+                    <div class="flex items-center gap-3 bg-yellow-950/40 p-2 rounded-lg border border-yellow-400/20 relative overflow-hidden">
+                        <span class="absolute inset-0 bg-yellow-400/10 animate-pulse"></span>
+                        <span class="w-3 h-3 rounded-full bg-yellow-400 shadow-[0_0_10px_yellow] z-10"></span>
+                        <span class="text-[11px] text-yellow-100 font-bold z-10">3. อนุมัติ (Approve)</span>
+                    </div>
+                </div>
+
+                <div class="flex flex-col items-end gap-3">
+                    <div class="flex items-center gap-3 p-2 bg-black/20 rounded-xl border border-white/10">
+                        <div class="text-right">
+                            <div class="text-[10px] text-white font-bold">MinIO Storage</div>
+                            <div class="text-[8px] text-gray-400 font-bold">S3 COMPATIBLE (FREE)</div>
+                        </div>
+                        <div class="img-slot text-red-500 bg-white/5">
+                            <img src="https://cdn.simpleicons.org/minio/C72E49" alt="MinIO">
+                        </div>
+                    </div>
+                    <div class="mt-auto text-[10px] text-green-300 font-bold text-center w-full bg-green-500/20 p-2 rounded-lg border border-green-500/30 shadow-[0_0_15px_rgba(0,255,132,0.2)]">
+                        ⚡ ตัวกระตุ้น: กลไกการสร้างเกม
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="absolute bottom-[60px] left-[100px] w-[400px] tech-card theme-purple rounded-2xl p-6">
+            <div class="step-idx text-purple-500">03</div>
+            <div class="flex items-center gap-3 mb-4 border-b border-purple-500/30 pb-3">
+                <span class="text-3xl" style="filter: drop-shadow(0 0 10px var(--neon-purple));">🧠</span>
+                <div>
+                    <h3 class="text-purple-400 font-bold text-xl leading-none tracking-wide">กลไกเกมมิฟิเคชัน</h3>
+                    <div class="text-[11px] text-purple-300/60 font-bold">THE BRAIN & LOGIC CORE</div>
+                </div>
+            </div>
+
+            <div class="flex gap-5">
+                <div class="w-2/3 space-y-3">
+                    <div class="bg-purple-950/40 p-3 rounded-xl border border-purple-500/30 shadow-[inset_0_0_20px_rgba(214,0,255,0.1)]">
+                        <div class="text-[11px] text-purple-300 font-bold mb-1">🧮 ALGORITHM: XP CALC</div>
+                        <code class="text-[10px] text-purple-100 block bg-black/30 p-2 rounded font-mono border border-purple-500/20">
+                            (BaseXP * Diff) + Streak_Bonus
+                        </code>
+                    </div>
+                    <div class="bg-purple-950/40 p-3 rounded-xl border border-purple-500/30">
+                        <div class="text-[11px] text-purple-300 font-bold mb-1">🚀 กิจกรรม: เลื่อนขั้น</div>
+                        <div class="text-[10px] text-purple-200 font-bold flex items-center gap-2">
+                            <span class="w-2 h-2 bg-purple-500 rounded-full animate-ping"></span>
+                            การส่งข้อมูลแจ้งเตือนทันทีผ่าน Socket แบบ Real-Time
+                        </div>
+                    </div>
+                </div>
+                <div class="w-1/3 flex flex-col items-center justify-center border-l border-purple-500/20 pl-3">
+                    <div class="img-slot text-red-500 mb-2 !w-16 !h-16"><img src="https://cdn-icons-png.flaticon.com/512/6594/6594145.png" alt="Rank"></div>
+                    <span class="text-[10px] text-center text-purple-300/70 font-bold leading-tight">LIVE<br>LEADERBOARD</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="absolute bottom-[60px] right-[100px] w-[400px] tech-card theme-orange rounded-2xl p-6">
+            <div class="step-idx text-orange-500">04</div>
+            <div class="flex items-center gap-3 mb-4 border-b border-orange-500/30 pb-3">
+                <span class="text-3xl" style="filter: drop-shadow(0 0 10px var(--neon-orange));">🎁</span>
+                <div>
+                    <h3 class="text-orange-400 font-bold text-xl leading-none tracking-wide">ระบบแลกรางวัล</h3>
+                    <div class="text-[11px] text-orange-300/60 font-bold">TRANSACTIONAL SYSTEM</div>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <div class="flex-grow bg-orange-950/40 p-4 rounded-xl border border-orange-500/30 shadow-[inset_0_0_20px_rgba(255,107,0,0.1)] relative overflow-hidden">
+                    <div class="absolute top-0 right-0 p-2 opacity-20"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-orange-500"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
+                    <div class="text-orange-300 font-black text-sm mb-2 flex items-center gap-2">
+                        ACID TRANSACTION
+                    </div>
+                    <ul class="space-y-2 text-[10px] text-orange-100/80 font-medium">
+                        <li class="flex items-center gap-2"><span class="text-red-400">🔒 LOCK:</span> ล็อกข้อมูลกันแย่ง (Row Lock)</li>
+                        <li class="flex items-center gap-2"><span class="text-yellow-400">⚖️ CHECK:</span> ตรวจสอบยอดเงิน/สต็อก</li>
+                        <li class="flex items-center gap-2"><span class="text-green-400">✅ COMMIT:</span> บันทึกและยืนยันผล</li>
+                    </ul>
+                </div>
+                <div class="text-center">
+                    <div class="img-slot mb-2 text-blue-500 !w-14 !h-14"><img src="https://upload.wikimedia.org/wikipedia/commons/2/29/Postgresql_elephant.svg" alt="Logs"></div>
+                    <span class="text-[9px] text-orange-300/70 font-bold">บันทึกการตรวจสอบ</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="absolute bottom-[20px] left-[550px] w-[320px] tech-card theme-red rounded-2xl p-5 z-50">
+            <div class="step-idx text-red-500" style="font-size: 3rem; top: -20px; right: 10px;">05</div>
+            <div class="flex items-center gap-2 mb-3 border-b border-red-500/30 pb-2">
+                <span class="text-2xl" style="filter: drop-shadow(0 0 10px var(--neon-red));">📊</span>
+                <h3 class="text-red-400 font-bold text-lg tracking-wide">แดชบอร์ดวิเคราะห์ข้อมูล</h3>
+            </div>
+
+            <div class="flex justify-between gap-3">
+                <div class="flex flex-col items-center w-1/3 bg-black/20 rounded-lg p-2 border border-red-500/20">
+                    <svg width="50" height="50" viewBox="0 0 100 100" class="mb-2 overflow-visible">
+                        <polygon points="50,5 95,35 80,90 20,90 5,35" class="radar-bg" />
+                        <polygon points="50,15 85,40 70,80 30,75 15,45" class="radar-shape" />
+                        <circle cx="50" cy="50" r="2" fill="white" filter="drop-shadow(0 0 5px white)" />
+                    </svg>
+                    <span class="text-[9px] text-red-300/60 font-bold">SKILLR RADA</span>
+                </div>
+
+                <div class="flex flex-col items-center w-1/3 bg-black/20 rounded-lg p-2 border border-red-500/20">
+                    <div class="heatmap-grid w-[50px] h-[50px] p-1 bg-black/40 rounded border border-white/5">
+                        <div class="heat-cell h-1"></div><div class="heat-cell h-2"></div><div class="heat-cell h-0"></div><div class="heat-cell h-3"></div>
+                        <div class="heat-cell h-2"></div><div class="heat-cell h-1"></div><div class="heat-cell h-2"></div><div class="heat-cell h-0"></div>
+                        <div class="heat-cell h-3"></div><div class="heat-cell h-1"></div><div class="heat-cell h-0"></div><div class="heat-cell h-2"></div>
+                        <div class="heat-cell h-0"></div><div class="heat-cell h-3"></div><div class="heat-cell h-2"></div><div class="heat-cell h-1"></div>
+                        <div class="heat-cell h-1"></div><div class="heat-cell h-0"></div><div class="heat-cell h-1"></div><div class="heat-cell h-2"></div>
+                        <div class="heat-cell h-2"></div><div class="heat-cell h-0"></div><div class="heat-cell h-3"></div><div class="heat-cell h-1"></div>
+                        <div class="heat-cell h-0"></div>
+                    </div>
+                    <span class="text-[9px] text-red-300/60 font-bold mt-2">ACTIVITY MAP</span>
+                </div>
+
+                <div class="flex flex-col items-center w-1/3 bg-black/20 rounded-lg p-2 border border-red-500/20">
+                    <svg width="50" height="50" viewBox="0 0 100 100" class="mb-2 bg-black/40 rounded border border-white/5 overflow-visible">
+                        <polyline points="5,20 25,40 50,55 75,75 95,90" class="burn-line" />
+                        <polygon points="5,20 25,40 50,55 75,75 95,90 95,95 5,95" class="burn-fill" />
+                        <line x1="5" y1="95" x2="95" y2="95" stroke="#475569" stroke-width="1" />
+                        <line x1="5" y1="5" x2="5" y2="95" stroke="#475569" stroke-width="1" />
+                    </svg>
+                    <span class="text-[9px] text-red-300/60 font-bold">BURNDOWN</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>

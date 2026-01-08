@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1300, initial-scale=1.0">
+    <title>ER Diagram - Gamified Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Prompt:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-void: #020617;
+            --card-bg: rgba(15, 23, 42, 0.9);
+            --border-dim: rgba(255, 255, 255, 0.1);
+            
+            /* Syntax Highlighting Colors */
+            --c-int: #f59e0b;    /* Orange */
+            --c-str: #10b981;    /* Green */
+            --c-text: #34d399;   /* Light Green */
+            --c-date: #3b82f6;   /* Blue */
+            --c-enum: #a855f7;   /* Purple */
+            
+            /* Table Theme Colors */
+            --theme-users: #3b82f6;
+            --theme-quest: #22c55e;
+            --theme-shop: #f97316;
+            --theme-dept: #64748b;
+        }
+
+        body {
+            background-color: var(--bg-void);
+            color: #cbd5e1;
+            font-family: 'Prompt', sans-serif;
+            display: flex; justify-content: center; align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Tech Grid Background */
+        .grid-bg {
+            position: fixed; inset: 0; z-index: -1;
+            background-image: 
+                linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        /* ER Table Card */
+        .db-table {
+            position: absolute;
+            width: 260px;
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border-dim);
+            border-radius: 8px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            z-index: 10;
+            transition: 0.3s;
+        }
+        .db-table:hover {
+            transform: translateY(-5px);
+            border-color: rgba(255,255,255,0.4);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+            z-index: 50;
+        }
+
+        /* Headers */
+        .t-header {
+            padding: 10px 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 1px solid var(--border-dim);
+            border-radius: 8px 8px 0 0;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+
+        /* Rows */
+        .t-row {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 6px 12px;
+            border-bottom: 1px solid rgba(255,255,255,0.03);
+        }
+        .t-row:last-child { border-bottom: none; }
+
+        .f-name { color: #e2e8f0; font-weight: 500; }
+        .f-type { font-size: 10px; opacity: 0.8; font-weight: 600; }
+        
+        .pk { color: #facc15; margin-right: 6px; font-weight: bold; }
+        .fk { color: #94a3b8; margin-right: 6px; font-weight: bold; font-size: 10px; }
+
+        /* Type Colors */
+        .type-int { color: var(--c-int); }
+        .type-str { color: var(--c-str); }
+        .type-text { color: var(--c-text); }
+        .type-date { color: var(--c-date); }
+        .type-enum { color: var(--c-enum); }
+
+        /* Table Specific Borders & Glows */
+        .b-dept { border-top: 3px solid var(--theme-dept); } 
+        .b-dept .t-header { background: rgba(100, 116, 139, 0.2); color: #94a3b8; }
+
+        .b-users { border-top: 3px solid var(--theme-users); } 
+        .b-users .t-header { background: rgba(59, 130, 246, 0.2); color: #60a5fa; }
+
+        .b-quest { border-top: 3px solid var(--theme-quest); } 
+        .b-quest .t-header { background: rgba(34, 197, 94, 0.2); color: #4ade80; }
+
+        .b-shop { border-top: 3px solid var(--theme-shop); } 
+        .b-shop .t-header { background: rgba(249, 115, 22, 0.2); color: #fb923c; }
+
+        /* Connector Lines */
+        .conn-line { fill: none; stroke-width: 2; opacity: 0.5; }
+        .stroke-users { stroke: var(--theme-users); }
+        .stroke-quest { stroke: var(--theme-quest); }
+        .stroke-shop { stroke: var(--theme-shop); }
+        .stroke-dept { stroke: var(--theme-dept); }
+
+    </style>
+</head>
+<body>
+
+    <div class="grid-bg"></div>
+
+    <div class="relative w-[1300px] h-[800px]">
+
+        <div class="absolute top-4 left-8">
+            <h1 class="text-3xl font-bold text-white tracking-widest font-mono">ER DIAGRAM</h1>
+            <p class="text-xs text-gray-500 font-mono mt-1">POSTGRESQL SCHEMA • GAMIFIED PLATFORM</p>
+        </div>
+
+        <svg class="absolute inset-0 w-full h-full pointer-events-none z-0">
+            <path d="M 230 300 L 230 200" class="conn-line stroke-dept" stroke-dasharray="5,5" />
+            
+            <path d="M 580 120 L 360 120" class="conn-line stroke-dept" stroke-dasharray="5,5" />
+            
+            <path d="M 580 400 L 360 400" class="conn-line stroke-users" />
+            
+            <path d="M 710 320 L 710 270" class="conn-line stroke-quest" />
+
+            <path d="M 980 400 L 980 600 L 230 600 L 230 550" class="conn-line stroke-users" />
+            
+            <path d="M 1110 320 L 1110 250" class="conn-line stroke-shop" />
+        </svg>
+
+        <div class="db-table b-dept" style="top: 80px; left: 100px;">
+            <div class="t-header"><span>Departments</span><span>🏢</span></div>
+            <div class="t-row"><span class="f-name"><span class="pk">PK</span>id</span><span class="f-type type-int">int</span></div>
+            <div class="t-row"><span class="f-name">name</span><span class="f-type type-str">string</span></div>
+        </div>
+
+        <div class="db-table b-users" style="top: 300px; left: 100px;">
+            <div class="t-header"><span>Users</span><span>👤</span></div>
+            <div class="t-row"><span class="f-name"><span class="pk">PK</span>id</span><span class="f-type type-int">int</span></div>
+            <div class="t-row"><span class="f-name">username</span><span class="f-type type-str">string</span></div>
+            <div class="t-row"><span class="f-name">password_hash</span><span class="f-type type-str">string</span></div>
+            <div class="t-row"><span class="f-name">role</span><span class="f-type type-enum">enum</span></div>
+            <div class="t-row"><span class="f-name">level</span><span class="f-type type-int">int</span></div>
+            <div class="t-row"><span class="f-name">current_xp</span><span class="f-type type-int">int</span></div>
+            <div class="t-row"><span class="f-name">coins</span><span class="f-type type-int">int</span></div>
+            <div class="t-row"><span class="f-name"><span class="fk">FK</span>department_id</span><span class="f-type type-int">int</span></div>
+        </div>
+
+        <div class="db-table b-quest" style="top: 30px; left: 580px;">
+            <div class="t-header"><span>Quests</span><span>📜</span></div>
+            <div class="t-row"><span class="f-name"><span class="pk">PK</span>id</span><span class="f-type type-int">int</span></div>
+            <div class="t-row"><span class="f-name">title</span><span class="f-type type-str">string</span></div>
+            <div class="t-row"><span class="f-name">description</span><span class="f-type type-text">text</span></div>
+            <div class="t-row"><span class="f-name">xp_reward</span><span class="f-type type-int">int</span></div>
+            <div class="t-row"><span class="f-name">coin_reward</span><span class="f-type type-int">int</span></div>
+            <div class="t-row"><span class="f-name">difficulty_level</span><span class="f-type type-int">int</span></div>
+            <div class="t-row"><span class="f-name">due_date</span><span class="f-type type-date">datetime</span></div>
+            <div class="t-row"><span class="f-name"><span class="fk">FK</span>department_id</span><span class="f-type type-int">int</span></div>
+        </div>
+
+        <div class="db-table b-quest" style="top: 320px; left: 580px;">
+            <div class="t-header"><span>UserQuests</span><span>🔗</span></div>
+            <div class="t-row"><span class="f-name"><span class="pk">PK</span>id</span><span class="f-type type-int">int</span></div>
+            <div class="t-row"><span class="f-name"><span class="fk">FK</span>user_id</span><span class="f-type type-int">int</span></div>
+            <div class="t-row"><span class="f-name"><span class="fk">FK</span>quest_id</span><span class="f-type type-int">int</span></div>
+            <div class="t-row"><span class="f-name">status</span><span class="f-type type-enum">enum</span></div>
+            <div class="t-row"><span class="f-name">proof_url</span><span class="f-type type-str">string</span></div>
+            <div class="t-row"><span class="f-name">submitted_at</span><span class="f-type type-date">datetime</span></div>
+            <div class="t-row"><span class="f-name">completed_at</span><span class="f-type type-date">datetime</span></div>
+        </div>
+
+        <div class="db-table b-shop" style="top: 80px; left: 980px;">
+            <div class="t-header"><span>Items</span><span>📦</span></div>
+            <div class="t-row"><span class="f-name"><span class="pk">PK</span>id</span><span class="f-type type-int">int</span></div>
+            <div class="t-row"><span class="f-name">name</span><span class="f-type type-str">string</span></div>
+            <div class="t-row"><span class="f-name">cost</span><span class="f-type type-int">int</span></div>
+            <div class="t-row"><span class="f-name">stock</span><span class="f-type type-int">int</span></div>
+            <div class="t-row"><span class="f-name">image_url</span><span class="f-type type-str">string</span></div>
+        </div>
+
+        <div class="db-table b-shop" style="top: 320px; left: 980px;">
+            <div class="t-header"><span>RedemptionLogs</span><span>🧾</span></div>
+            <div class="t-row"><span class="f-name"><span class="pk">PK</span>id</span><span class="f-type type-int">int</span></div>
+            <div class="t-row"><span class="f-name"><span class="fk">FK</span>user_id</span><span class="f-type type-int">int</span></div>
+            <div class="t-row"><span class="f-name"><span class="fk">FK</span>item_id</span><span class="f-type type-int">int</span></div>
+            <div class="t-row"><span class="f-name">cost_at_time</span><span class="f-type type-int">int</span></div>
+            <div class="t-row"><span class="f-name">redeemed_at</span><span class="f-type type-date">datetime</span></div>
+        </div>
+
+    </div>
+
+</body>
+</html>
